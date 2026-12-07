@@ -231,13 +231,13 @@ export function Game(props: GameProps) {
       {/* Header */}
       <header className="flex items-center justify-between gap-2 border-b border-g-line px-4 py-2.5 md:col-start-1 md:px-6 md:py-4">
         <div className="flex items-baseline gap-2">
-          <span className="bg-linear-to-r from-g-gold via-g-pink to-g-violet bg-clip-text font-display text-2xl font-extrabold tracking-tight text-transparent">
+          <span className="font-display text-2xl font-black tracking-tight text-g-text">
             {game.name}
           </span>
           <span className="font-mono text-xs text-g-muted">#{number}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-g-raise px-3 py-1 font-mono text-sm font-semibold tabular-nums text-g-gold">
+          <span className="rounded-full bg-g-raise px-3 py-1 font-mono text-sm font-semibold tabular-nums text-g-accent-ink">
             {formatScore(total)}
           </span>
           <MusicToggle />
@@ -291,11 +291,11 @@ export function Game(props: GameProps) {
 
       {/* Bottom bar */}
       <footer className="border-t border-g-line px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:col-start-1 md:row-start-3 md:px-6 md:pb-6">
-        {error && <p className="mb-2 text-sm text-g-red">{error}</p>}
+        {error && <p className="mb-2 text-sm text-g-accent-ink">{error}</p>}
         {shown ? (
           <button
             onClick={next}
-            className="w-full rounded-full bg-linear-to-r from-g-violet to-g-pink py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_#ec4899] transition active:scale-[0.98] anim-rise-in"
+            className="w-full rounded-full bg-g-accent-ink hover:bg-g-accent py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-12px_#c2003f] transition active:scale-[0.98] anim-rise-in"
           >
             {isLast ? "See your score 🏁" : "Next round →"}
           </button>
@@ -305,13 +305,13 @@ export function Game(props: GameProps) {
             <button
               onClick={() => lockIn(timeUp)}
               disabled={(!pin && !timeUp) || busy}
-              className="flex-1 rounded-full bg-linear-to-r from-g-violet to-g-pink py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_#ec4899] transition active:scale-[0.98] disabled:from-g-raise disabled:to-g-raise disabled:text-g-muted disabled:shadow-none"
+              className="flex-1 rounded-full bg-g-accent-ink hover:bg-g-accent py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-12px_#c2003f] transition active:scale-[0.98] disabled:bg-g-raise disabled:text-g-muted disabled:shadow-none"
             >
               {pin ? "Lock in guess 📍" : timeUp ? "Time's up · continue →" : "Drop a pin first"}
             </button>
           </div>
         ) : (
-          <div className="anim-shimmer w-full rounded-full bg-[linear-gradient(90deg,#2a2170,#8b5cf6,#2a2170)] py-3.5 text-center text-[15px] font-bold text-white">
+          <div className="anim-shimmer w-full rounded-full bg-[linear-gradient(90deg,#c8cfb4,#a3ae7e,#c8cfb4)] py-3.5 text-center text-[15px] font-bold text-g-text">
             {stage === "suspense" ? "Measuring the distance…" : "Revealing…"}
           </div>
         )}
@@ -327,8 +327,8 @@ function SuspenseBanner() {
     <div className="pointer-events-none absolute inset-x-0 top-6 flex justify-center">
       <div className="anim-pop flex items-center gap-3 rounded-full border border-g-line bg-g-bg/85 px-5 py-2.5 shadow-2xl backdrop-blur">
         <span className="relative flex h-3 w-3">
-          <span className="anim-radar absolute inline-flex h-full w-full rounded-full bg-g-pink" />
-          <span className="relative inline-flex h-3 w-3 rounded-full bg-g-pink" />
+          <span className="anim-radar absolute inline-flex h-full w-full rounded-full bg-g-accent" />
+          <span className="relative inline-flex h-3 w-3 rounded-full bg-g-accent" />
         </span>
         <span className="font-display text-lg font-bold">Locked in. Where was it…?</span>
       </div>
@@ -353,12 +353,12 @@ function RoundDots({
         const r = visible(i) ? reveals[c.id] : undefined;
         const color = r
           ? r.points >= 900
-            ? "bg-g-green"
+            ? "bg-g-good"
             : r.points >= 600
-              ? "bg-g-gold"
+              ? "bg-g-accent-ink"
               : r.points >= 300
-                ? "bg-orange-400"
-                : "bg-g-red"
+                ? "bg-g-meh"
+                : "bg-g-accent"
           : i === index
             ? "bg-g-text"
             : "bg-g-raise";

@@ -150,10 +150,10 @@
     "semantic_hash": "d5b992cccc5b8b0072c514ebb4f56057"
   },
   "src/components/game/Game.tsx": {
-    "mtime": 1796627049.6844077,
-    "seen": 1796628513.1132002,
-    "ast_hash": "85d6a2decfefb55b63a60a1399f28e4c",
-    "semantic_hash": "85d6a2decfefb55b63a60a1399f28e4c"
+    "mtime": 1796635941.9477797,
+    "seen": 1796635966.4773068,
+    "ast_hash": "947235bc168e8e22b4393395018afe4c",
+    "semantic_hash": ""
   },
   "src/components/game/HintButton.tsx": {
     "mtime": 1796626935.4796138,

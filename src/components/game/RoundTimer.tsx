@@ -49,7 +49,7 @@ export function RoundTimer({
   return (
     <span
       className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-sm font-bold tabular-nums ${
-        urgent ? "bg-g-red/20 text-g-red" : "bg-g-raise text-g-sky"
+        urgent ? "bg-g-accent/20 text-g-accent-ink" : "bg-g-raise text-g-deep"
       } ${urgent && running ? "anim-timer-pulse" : ""}`}
       aria-label={`${left} seconds left`}
     >

@@ -76,12 +76,12 @@ export function ShareButtons({
         maxLength={24}
         placeholder="e.g. Vaibhav"
         autoComplete="given-name"
-        className="mt-2 w-full rounded-xl border border-g-line bg-g-panel px-4 py-3 text-[15px] text-g-text outline-none placeholder:text-g-muted/60 focus:border-g-violet"
+        className="mt-2 w-full rounded-xl border border-g-line bg-g-panel px-4 py-3 text-[15px] text-g-text outline-none placeholder:text-g-muted/60 focus:border-g-olive"
       />
       <div className="mt-3 flex gap-2">
         <button
           onClick={() => share("share")}
-          className="flex-1 rounded-full bg-linear-to-r from-g-violet to-g-pink py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_#ec4899] transition active:scale-[0.98]"
+          className="flex-1 rounded-full bg-g-accent-ink hover:bg-g-accent py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-12px_#c2003f] transition active:scale-[0.98]"
         >
           ⚔️ Challenge friends
         </button>

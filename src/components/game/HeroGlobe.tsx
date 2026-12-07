@@ -52,24 +52,24 @@ export function HeroGlobe({ pins, arcs, start = 78 }: { pins: GlobePin[]; arcs: 
     <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full" role="img" aria-label="Spinning globe">
       <defs>
         <radialGradient id="ocean" cx="38%" cy="32%" r="75%">
-          <stop offset="0%" stopColor="#3b2f9a" />
-          <stop offset="60%" stopColor="#1d1652" />
-          <stop offset="100%" stopColor="#0d0926" />
+          <stop offset="0%" stopColor="#f3f4f0" />
+          <stop offset="60%" stopColor="#d9ddd0" />
+          <stop offset="100%" stopColor="#c8cfb4" />
         </radialGradient>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="80%" stopColor="#8b5cf6" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+          <stop offset="80%" stopColor="#ffbad2" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#ffbad2" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="arc" x1="0" x2="1">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#facc15" />
+          <stop offset="0%" stopColor="#5c604d" />
+          <stop offset="100%" stopColor="#f20056" />
         </linearGradient>
       </defs>
 
       <circle cx={SIZE / 2} cy={SIZE / 2} r={SIZE / 2} fill="url(#glow)" />
-      <path d={path({ type: "Sphere" }) ?? ""} fill="url(#ocean)" stroke="#5b4fd0" strokeWidth={1.5} />
-      <path d={path(graticule) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.07} />
-      <path d={path(land) ?? ""} fill="#4c3fb8" fillOpacity={0.85} stroke="#8b7cf6" strokeWidth={0.6} />
+      <path d={path({ type: "Sphere" }) ?? ""} fill="url(#ocean)" stroke="#a3ae7e" strokeWidth={1.5} />
+      <path d={path(graticule) ?? ""} fill="none" stroke="#5c604d" strokeOpacity={0.12} />
+      <path d={path(land) ?? ""} fill="#a3ae7e" stroke="#5c604d" strokeWidth={0.5} />
 
       {arcs.map((a, i) => (
         <path
@@ -91,9 +91,9 @@ export function HeroGlobe({ pins, arcs, start = 78 }: { pins: GlobePin[]; arcs: 
         if (p.kind === "mystery") {
           return (
             <g key={i} transform={`translate(${x} ${y})`}>
-              <circle r={14} fill="#facc15" opacity={0.25} className="anim-radar origin-center [transform-box:fill-box]" />
-              <circle r={9} fill="#facc15" stroke="#120d33" strokeWidth={2} />
-              <text y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill="#120d33">
+              <circle r={14} fill="#f20056" opacity={0.25} className="anim-radar origin-center [transform-box:fill-box]" />
+              <circle r={9} fill="#f20056" stroke="#ffffff" strokeWidth={2} />
+              <text y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill="#ffffff">
                 ?
               </text>
             </g>
@@ -105,8 +105,8 @@ export function HeroGlobe({ pins, arcs, start = 78 }: { pins: GlobePin[]; arcs: 
             cx={x}
             cy={y}
             r={p.kind === "answer" ? 6 : 4.5}
-            fill={p.kind === "answer" ? "#facc15" : "#38bdf8"}
-            stroke="#120d33"
+            fill={p.kind === "answer" ? "#f20056" : "#5c604d"}
+            stroke="#ffffff"
             strokeWidth={2}
           />
         );

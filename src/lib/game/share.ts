@@ -10,10 +10,10 @@ export function squareFor(points: number) {
 
 /** Same thresholds as squareFor, as colours (for the OG image and UI). */
 export function colorFor(points: number) {
-  if (points >= 900) return "#22c55e";
-  if (points >= 600) return "#eab308";
-  if (points >= 300) return "#f97316";
-  return "#ef4444";
+  if (points >= 900) return "#4e7a27";
+  if (points >= 600) return "#b88d0f";
+  if (points >= 300) return "#d2691e";
+  return "#d3123f";
 }
 
 export function formatKm(km: number | null) {

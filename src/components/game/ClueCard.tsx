@@ -17,7 +17,7 @@ export function ClueCard({
   return (
     <div className="anim-rise-in" key={clue.id}>
       {challenge && clue.position === 1 && (
-        <p className="mt-3 rounded-2xl bg-linear-to-r from-g-violet to-g-pink px-4 py-3 text-sm font-medium text-white shadow-lg">
+        <p className="mt-3 rounded-2xl bg-g-deep px-4 py-3 text-sm font-medium text-g-bg shadow-lg">
           ⚔️ <b>{challenge.nickname ?? "Your friend"}</b> scored{" "}
           <b>{formatScore(challenge.total_score)}</b>. Can you beat it?
         </p>
@@ -33,11 +33,11 @@ export function ClueCard({
       {clue.clue && <p className="mt-2 text-sm text-g-muted">💡 {clue.clue}</p>}
       {hint && (
         <p className="mt-3 flex flex-wrap gap-1.5 text-sm">
-          <span className="anim-pop rounded-full bg-g-sky/15 px-3 py-1 font-medium text-g-sky">
+          <span className="anim-pop rounded-full bg-g-deep/15 px-3 py-1 font-medium text-g-deep">
             🌍 {hint.continent}
           </span>
           {hint.country && (
-            <span className="anim-pop rounded-full bg-g-gold/15 px-3 py-1 font-medium text-g-gold">
+            <span className="anim-pop rounded-full bg-g-blush/70 px-3 py-1 font-medium text-g-accent-ink">
               🚩 {hint.country}
             </span>
           )}

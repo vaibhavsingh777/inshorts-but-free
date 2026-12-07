@@ -59,7 +59,7 @@ export function AccountButton({ account, compact = false }: { account: Account; 
           onClick={() => setMenu((m) => !m)}
           className="flex h-9 items-center gap-2 rounded-full border border-g-line bg-g-panel pl-1 pr-3 text-sm transition hover:bg-g-raise"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-linear-to-br from-g-violet to-g-pink text-xs font-bold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-linear-to-br from-g-olive to-g-accent text-xs font-bold">
             {(account.name ?? "?").slice(0, 1).toUpperCase()}
           </span>
           {!compact && <span className="max-w-24 truncate">{account.name ?? "You"}</span>}
@@ -69,7 +69,7 @@ export function AccountButton({ account, compact = false }: { account: Account; 
           type="button"
           onClick={() => go("link")}
           disabled={busy}
-          className="flex h-9 items-center gap-2 rounded-full bg-g-gold px-3.5 text-sm font-semibold text-g-bg transition hover:brightness-110 disabled:opacity-60"
+          className="flex h-9 items-center gap-2 rounded-full bg-g-accent-ink px-3.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
         >
           <GoogleIcon />
           {busy ? "Opening…" : compact ? "Save" : "Save progress"}
@@ -94,7 +94,7 @@ export function AccountButton({ account, compact = false }: { account: Account; 
                 device&apos;s progress from today won&apos;t carry over.
               </p>
               <div className="mt-3 flex gap-2">
-                <button onClick={() => go("switch")} className="rounded-full bg-g-gold px-4 py-2 font-semibold text-g-bg">
+                <button onClick={() => go("switch")} className="rounded-full bg-g-accent-ink px-4 py-2 font-semibold text-white">
                   Sign in
                 </button>
                 <button onClick={dismiss} className="rounded-full border border-g-line px-4 py-2">

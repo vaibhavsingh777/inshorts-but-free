@@ -7,9 +7,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/lib/game/types";
 
 // Free, keyless, colourful street-map tiles with place names (OpenStreetMap data).
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
+// Positron: OpenFreeMap's muted style, tinted to the app palette on load.
+const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 const WORLD_VIEW = { center: [25, 22] as LngLat, zoom: 1.35 };
-const LINE_COLOR = "#ec4899";
+const LINE_COLOR = "#f20056";
 
 export type MapPhase = "guess" | "suspense" | "reveal";
 
@@ -72,7 +73,10 @@ export function WorldMap({
       mapRef.current = map;
       map.touchZoomRotate.disableRotation();
 
-      map.on("style.load", () => map.setProjection({ type: "globe" }));
+      map.on("style.load", () => {
+        map.setProjection({ type: "globe" });
+        tintToPalette(map);
+      });
       map.on("load", () => {
         map.addSource("route", { type: "geojson", data: emptyLine() });
         map.addLayer({
@@ -210,7 +214,7 @@ export function WorldMap({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,#2a2170_0%,#120d33_70%)]">
+    <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,#f3f4f0_0%,#d9ddd0_75%)]">
       <div ref={containerRef} className="h-full w-full" />
 
       {!ready && (
@@ -275,6 +279,18 @@ function boundsOf(points: LngLat[]): [LngLat, LngLat] {
   ];
 }
 
+/** Sage water and warm-grey land, so the map sits inside the app's palette. */
+function tintToPalette(map: import("maplibre-gl").Map) {
+  for (const layer of map.getStyle().layers ?? []) {
+    try {
+      if (layer.type === "background") map.setPaintProperty(layer.id, "background-color", "#eceee8");
+      else if (layer.type === "fill" && /water|ocean|sea/.test(layer.id)) map.setPaintProperty(layer.id, "fill-color", "#c8cfb4");
+    } catch {
+      /* a layer the style doesn't let us repaint: leave it */
+    }
+  }
+}
+
 function pinElement() {
   const el = document.createElement("div");
   el.className = "game-pin";
@@ -282,7 +298,7 @@ function pinElement() {
     <span class="game-pin-radar"></span>
     <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true">
       <defs><linearGradient id="pin-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/>
+        <stop offset="0" stop-color="#c2003f"/><stop offset="1" stop-color="#f20056"/>
       </linearGradient></defs>
       <path d="M17 43C15 33 2 27 2 16a15 15 0 1 1 30 0c0 11-13 17-15 27z" fill="url(#pin-g)" stroke="#fff" stroke-width="2.5"/>
       <circle cx="17" cy="16" r="5.5" fill="#fff"/>
@@ -296,7 +312,7 @@ function answerElement() {
   el.innerHTML = `
     <div class="anim-pin-drop">
       <svg width="40" height="50" viewBox="0 0 40 50" aria-hidden="true">
-        <path d="M20 49C18 38 2 31 2 18a18 18 0 1 1 36 0c0 13-16 20-18 31z" fill="#22c55e" stroke="#fff" stroke-width="3"/>
+        <path d="M20 49C18 38 2 31 2 18a18 18 0 1 1 36 0c0 13-16 20-18 31z" fill="#5c604d" stroke="#fff" stroke-width="3"/>
         <path d="M13 18l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>`;

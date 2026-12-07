@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-const COLORS = ["#facc15", "#ec4899", "#8b5cf6", "#22c55e", "#38bdf8", "#fb923c"];
+const COLORS = ["#f20056", "#ffbad2", "#a3ae7e", "#5c604d", "#c8cfb4", "#c2003f"];
 
 type Piece = { left: number; dx: number; spin: number; delay: number; dur: number; color: string; w: number; h: number };
 

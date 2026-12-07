@@ -45,7 +45,7 @@ export function ResultScreen({
         <header className="flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="bg-linear-to-r from-g-gold via-g-pink to-g-violet bg-clip-text font-display text-2xl font-extrabold tracking-tight text-transparent"
+            className="font-display text-2xl font-black tracking-tight text-g-text"
           >
             {game.name}
           </Link>
@@ -58,30 +58,30 @@ export function ResultScreen({
           </div>
         </header>
 
-        <section className="anim-pop mt-8 rounded-3xl bg-linear-to-br from-g-violet via-fuchsia-600 to-g-pink p-6 text-center text-white shadow-[0_20px_60px_-20px_#ec4899]">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-white/80">Your score</p>
+        <section className="anim-pop mt-8 rounded-3xl bg-g-deep p-6 text-center text-g-bg shadow-[0_20px_50px_-24px_#24271d]">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-g-bg/80">Your score</p>
           <p className="mt-1 font-display text-7xl font-extrabold tabular-nums tracking-tight">
             {formatScore(total)}
           </p>
-          <p className="text-white/80">out of {formatScore(max)}</p>
+          <p className="text-g-bg/80">out of {formatScore(max)}</p>
           <p className="mt-4 text-3xl tracking-[0.25em]">{reveals.map((r) => squareFor(r.points)).join("")}</p>
           {streak && streak.current > 0 && isToday && (
-            <p className="mt-3 inline-block rounded-full bg-black/20 px-4 py-1.5 text-sm font-semibold">
+            <p className="mt-3 inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">
               🔥 {streak.current}-day streak
-              {streak.best > streak.current && <span className="font-normal text-white/80"> · best {streak.best}</span>}
+              {streak.best > streak.current && <span className="font-normal text-g-bg/80"> · best {streak.best}</span>}
             </p>
           )}
         </section>
 
         {anonymous && (
-          <section className="anim-rise-in mt-5 flex items-center gap-4 rounded-2xl border border-g-gold/40 bg-g-gold/10 p-4" style={{ animationDelay: "0.2s" }}>
+          <section className="anim-rise-in mt-5 flex items-center gap-4 rounded-2xl border border-g-accent/50 bg-g-blush/70 p-4" style={{ animationDelay: "0.2s" }}>
             <div className="flex-1 text-sm">
-              <p className="font-semibold text-g-gold">Don&apos;t lose your streak</p>
+              <p className="font-semibold text-g-accent-ink">Don&apos;t lose your streak</p>
               <p className="mt-0.5 text-g-muted">Sign in with Google to keep your scores on any device.</p>
             </div>
             <button
               onClick={() => signInWithGoogle("link")}
-              className="shrink-0 rounded-full bg-g-gold px-4 py-2.5 text-sm font-bold text-g-bg transition hover:brightness-110"
+              className="shrink-0 rounded-full bg-g-accent-ink px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
             >
               Save progress
             </button>
@@ -131,7 +131,7 @@ export function ResultScreen({
               Next puzzle in <Countdown />
             </p>
           ) : (
-            <Link href="/play" className="font-semibold text-g-gold underline underline-offset-4">
+            <Link href="/play" className="font-semibold text-g-accent-ink underline underline-offset-4">
               Play today&apos;s puzzle →
             </Link>
           )}

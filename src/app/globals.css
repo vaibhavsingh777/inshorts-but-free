@@ -24,24 +24,32 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-card: var(--card);
-  --font-serif: var(--font-newsreader);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
-  --font-display: var(--font-bricolage);
+  --font-serif: var(--font-fraunces);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-plex-mono);
 
-  /* Game palette: always this vivid night theme, whatever the system setting */
-  --color-g-bg: #120d33;
-  --color-g-panel: #1d1652;
-  --color-g-raise: #2a2170;
-  --color-g-line: #3a2f8c;
-  --color-g-text: #f6f4ff;
-  --color-g-muted: #aaa4d8;
-  --color-g-violet: #8b5cf6;
-  --color-g-pink: #ec4899;
-  --color-g-gold: #facc15;
-  --color-g-green: #22c55e;
-  --color-g-sky: #38bdf8;
-  --color-g-red: #f43f5e;
+  /*
+   * Game palette: "field notebook". 60% warm-grey neutrals, 30% sage/olive,
+   * 10% hot pink. Pink sits opposite olive on the colour wheel, so it is kept
+   * for the one thing to tap and the numbers that matter.
+   */
+  --color-g-bg: #e5e7e1;        /* page */
+  --color-g-panel: #f3f4f0;     /* cards (a lighter tint of the page) */
+  --color-g-raise: #d9ddd0;     /* inactive fills, tracks */
+  --color-g-line: #c8cfb4;      /* sage: borders, dividers */
+  --color-g-olive: #a3ae7e;     /* olive: data, land, secondary fills */
+  --color-g-deep: #5c604d;      /* deep olive: secondary text (5.2:1), dark cards */
+  --color-g-text: #24271d;      /* body text */
+  --color-g-muted: #5c604d;
+  --color-g-accent: #f20056;    /* hot pink: big numbers, pins, highlights */
+  --color-g-accent-ink: #c2003f;/* deeper pink: small text and button fills (6:1 with white) */
+  --color-g-blush: #ffbad2;     /* soft pink: chips, "you" rows, earned badges */
+  /* score feedback, tuned to sit with the palette */
+  --color-g-good: #4e7a27;
+  --color-g-ok: #b88d0f;
+  --color-g-meh: #d2691e;
+  --color-g-bad: #d3123f;
 }
 
 /* ── Game animations ───────────────────────────────────────── */
@@ -91,7 +99,7 @@
   }
 }
 
-/* MapLibre's attribution control, restyled for the dark game shell */
+/* MapLibre's attribution control */
 .maplibregl-ctrl-attrib {
   font-size: 10px;
 }
@@ -113,7 +121,7 @@ body {
 .game-pin {
   position: relative;
   cursor: grab;
-  filter: drop-shadow(0 6px 10px rgba(18, 13, 51, 0.45));
+  filter: drop-shadow(0 6px 10px rgba(36, 39, 29, 0.35));
 }
 .game-pin-radar {
   position: absolute;
@@ -123,11 +131,11 @@ body {
   height: 36px;
   margin-left: -18px;
   border-radius: 9999px;
-  border: 3px solid #ec4899;
+  border: 3px solid #f20056;
   opacity: 0;
   pointer-events: none;
 }
 .game-pin[data-phase="suspense"] .game-pin-radar { animation: radar 1.1s ease-out infinite; }
 .game-pin[data-phase="suspense"] svg { animation: timer-pulse 0.6s ease-in-out infinite; }
 .game-pin[data-phase="reveal"] { cursor: default; }
-.game-answer { filter: drop-shadow(0 6px 12px rgba(34, 197, 94, 0.55)); }
+.game-answer { filter: drop-shadow(0 6px 12px rgba(92, 96, 77, 0.5)); }

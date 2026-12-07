@@ -37,14 +37,14 @@ export function FeedbackBox() {
             maxLength={950}
             rows={3}
             placeholder="Round 4 was way too hard…"
-            className="mt-3 w-full resize-none rounded-xl border border-g-line bg-g-bg px-4 py-3 text-[15px] outline-none placeholder:text-g-muted/70 focus:border-g-gold/60"
+            className="mt-3 w-full resize-none rounded-xl border border-g-line bg-g-bg px-4 py-3 text-[15px] outline-none placeholder:text-g-muted/70 focus:border-g-accent/50"
           />
           <div className="mt-2 flex items-center justify-between">
-            <span className="text-xs text-red-400">{status === "error" ? "Couldn't send. Try again?" : ""}</span>
+            <span className="text-xs text-g-accent-ink">{status === "error" ? "Couldn't send. Try again?" : ""}</span>
             <button
               type="submit"
               disabled={!message.trim() || status === "sending"}
-              className="rounded-full bg-g-gold px-4 py-2 text-sm font-bold text-g-bg transition hover:brightness-110 disabled:opacity-40"
+              className="rounded-full bg-g-accent-ink px-4 py-2 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-40"
             >
               {status === "sending" ? "Sending…" : "Send"}
             </button>

@@ -64,7 +64,7 @@ export function RevealCard({ reveal }: { reveal: Reveal }) {
       </p>
 
       <article className="anim-rise-in mt-4 rounded-2xl border border-g-line bg-g-panel p-4" style={{ animationDelay: "0.35s" }}>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-g-pink">The story</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-g-accent-ink">The story</p>
         <h2 className="mt-1 text-balance font-display text-lg font-bold leading-snug">{card.headline}</h2>
         <p className="mt-2 text-pretty text-[15px] leading-relaxed text-g-text/90">{card.body}</p>
         {card.source_url && (
@@ -72,7 +72,7 @@ export function RevealCard({ reveal }: { reveal: Reveal }) {
             href={card.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block text-sm font-medium text-g-sky underline-offset-4 hover:underline"
+            className="mt-3 inline-block text-sm font-medium text-g-deep underline-offset-4 hover:underline"
           >
             Read at {card.source_name ?? "source"} ↗
           </a>

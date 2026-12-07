@@ -25,14 +25,14 @@ export function OgCard({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        backgroundImage: "linear-gradient(135deg, #120d33 0%, #2a2170 55%, #5b1d6e 100%)",
-        color: "#f6f4ff",
+        backgroundImage: "linear-gradient(135deg, #e5e7e1 0%, #e5e7e1 55%, #c8cfb4 100%)",
+        color: "#24271d",
         fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 34 }}>
-        <span style={{ fontWeight: 800, color: "#facc15" }}>{game.name}</span>
-        <span style={{ color: "#aaa4d8", fontFamily: "monospace", fontSize: 28 }}>{eyebrow}</span>
+        <span style={{ fontWeight: 800, color: "#24271d" }}>{game.name}<span style={{ color: "#f20056" }}>.</span></span>
+        <span style={{ color: "#5c604d", fontFamily: "monospace", fontSize: 28 }}>{eyebrow}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.08, letterSpacing: -1.5 }}>{title}</div>
@@ -45,7 +45,7 @@ export function OgCard({
           ))}
         </div>
       </div>
-      <div style={{ display: "flex", fontSize: 30, color: "#ec4899" }}>{footer}</div>
+      <div style={{ display: "flex", fontSize: 30, color: "#c2003f" }}>{footer}</div>
     </div>
   );
 }

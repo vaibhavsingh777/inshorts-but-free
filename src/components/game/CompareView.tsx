@@ -11,13 +11,13 @@ export function CompareView({ mine, theirs }: { mine: Reveal[]; theirs: Challeng
     <section className="anim-rise-in mt-8 rounded-3xl border border-g-line bg-g-panel p-5">
       <p className="text-center font-display text-2xl font-extrabold leading-tight">
         {diff > 0 ? (
-          <span className="text-g-green">🏆 You beat {them} by {formatScore(diff)}!</span>
+          <span className="text-g-good">🏆 You beat {them} by {formatScore(diff)}!</span>
         ) : diff < 0 ? (
-          <span className="text-g-pink">
+          <span className="text-g-accent-ink">
             {them} wins by {formatScore(-diff)}. Rematch tomorrow?
           </span>
         ) : (
-          <span className="text-g-gold">🤝 A perfect tie with {them}.</span>
+          <span className="text-g-accent-ink">🤝 A perfect tie with {them}.</span>
         )}
       </p>
       <table className="mt-4 w-full text-sm tabular-nums">
@@ -36,10 +36,10 @@ export function CompareView({ mine, theirs }: { mine: Reveal[]; theirs: Challeng
             return (
               <tr key={r.round_id} className="border-t border-g-line">
                 <td className="py-2">{r.position}</td>
-                <td className={`py-2 text-right ${won ? "font-bold text-g-green" : ""}`}>
+                <td className={`py-2 text-right ${won ? "font-bold text-g-good" : ""}`}>
                   {r.points} <span className="text-xs text-g-muted">({formatKm(r.distance_km)})</span>
                 </td>
-                <td className={`py-2 text-right ${lost ? "font-bold text-g-green" : ""}`}>
+                <td className={`py-2 text-right ${lost ? "font-bold text-g-good" : ""}`}>
                   {t ? (
                     <>
                       {t.points} <span className="text-xs text-g-muted">({formatKm(t.distance_km)})</span>
