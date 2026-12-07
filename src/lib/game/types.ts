@@ -64,6 +64,16 @@ export type Challenge = {
 
 export type Streak = { current: number; best: number };
 
+/** my_stats(): the dashboard numbers. today_rank is null until today's puzzle is done. */
+export type Stats = {
+  played: number;
+  best_score: number;
+  avg_score: number;
+  recent: { play_date: string; total_score: number; completed: boolean }[];
+  today_players: number;
+  today_rank: number | null;
+};
+
 /** The signed-in account, if any (anonymous players have no name). */
 export type Account = { anonymous: boolean; name: string | null } | null;
 

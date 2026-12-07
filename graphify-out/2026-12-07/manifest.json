@@ -12,10 +12,10 @@
     "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
   },
   "next.config.ts": {
-    "mtime": 1796585142.9121528,
-    "seen": 1796617958.383538,
-    "ast_hash": "59ace8843cd0f04a4328b2189aead87b",
-    "semantic_hash": "59ace8843cd0f04a4328b2189aead87b"
+    "mtime": 1796633446.2174566,
+    "seen": 1796633515.526776,
+    "ast_hash": "9c284725164491a9e46a6d27b72383fb",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1796626574.6167245,
@@ -48,10 +48,10 @@
     "semantic_hash": "829320a3dd2aab655860409882f0f09d"
   },
   "src/app/login/GoogleButton.tsx": {
-    "mtime": 1796585389.3549633,
-    "seen": 1796617958.383542,
-    "ast_hash": "4f0525c08a113c90a56eaf2b46f2350d",
-    "semantic_hash": "4f0525c08a113c90a56eaf2b46f2350d"
+    "mtime": 1796633470.1193132,
+    "seen": 1796633515.526783,
+    "ast_hash": "f445a3e2c4a131961439af218f970bac",
+    "semantic_hash": ""
   },
   "src/app/login/page.tsx": {
     "mtime": 1796625645.2396457,
@@ -84,10 +84,10 @@
     "semantic_hash": "40607548ac44ca8067bf26b34d3dc367"
   },
   "src/lib/supabase/client.ts": {
-    "mtime": 1796585304.5184357,
-    "seen": 1796617958.3835452,
-    "ast_hash": "3f13b27165aa788bf4d2467213aaa9c0",
-    "semantic_hash": "3f13b27165aa788bf4d2467213aaa9c0"
+    "mtime": 1796633446.2219784,
+    "seen": 1796633515.526797,
+    "ast_hash": "eb0f893a531d6bbb5687553066a97a38",
+    "semantic_hash": ""
   },
   "src/lib/supabase/server.ts": {
     "mtime": 1796585304.5292828,
@@ -96,10 +96,10 @@
     "semantic_hash": "4631c31eff917d084a83bf7b5ddd954f"
   },
   "src/proxy.ts": {
-    "mtime": 1796625625.8073158,
-    "seen": 1796628513.113208,
-    "ast_hash": "241524a4cc5e0e5caf14518e757e8d38",
-    "semantic_hash": "241524a4cc5e0e5caf14518e757e8d38"
+    "mtime": 1796633446.217711,
+    "seen": 1796633515.5267992,
+    "ast_hash": "5460040ac33e8a1db580ad5f7be7a160",
+    "semantic_hash": ""
   },
   "supabase/queries.sql": {
     "mtime": 1796625391.8465772,
@@ -132,10 +132,10 @@
     "semantic_hash": "b15502b997854a064f78cbd39ee85953"
   },
   "README.md": {
-    "mtime": 1796627120.6525462,
-    "seen": 1796628513.1132119,
-    "ast_hash": "2c2da8cf93ccb6f0e3ddcc302b1cad4e",
-    "semantic_hash": "2c2da8cf93ccb6f0e3ddcc302b1cad4e"
+    "mtime": 1796633515.1066298,
+    "seen": 1796633515.5268018,
+    "ast_hash": "9d8111354e610568d7fdb9364af05234",
+    "semantic_hash": ""
   },
   "src/app/brief/page.tsx": {
     "mtime": 1796625616.268466,
@@ -264,10 +264,10 @@
     "semantic_hash": "a09afec9e9dc7ce6d72a6ddc647814b0"
   },
   "src/components/game/AccountButton.tsx": {
-    "mtime": 1796627049.6842487,
-    "seen": 1796628513.113198,
-    "ast_hash": "d86807517990fdaaa6bc7a1feb71a9f2",
-    "semantic_hash": "d86807517990fdaaa6bc7a1feb71a9f2"
+    "mtime": 1796633470.1189396,
+    "seen": 1796633515.526787,
+    "ast_hash": "824913a4233ad4a47bebf8318e37e35c",
+    "semantic_hash": ""
   },
   "src/components/game/Confetti.tsx": {
     "mtime": 1796627049.6841261,
@@ -303,6 +303,18 @@
     "mtime": 1796628626.8278103,
     "seen": 1796628632.037305,
     "ast_hash": "fd347a81a06186d4bbcbf0f19a7223a3",
+    "semantic_hash": ""
+  },
+  "src/app/auth/google/page.tsx": {
+    "mtime": 1796633470.10366,
+    "seen": 1796633515.526779,
+    "ast_hash": "012f72d56f7a93e940aa0896b92b8945",
+    "semantic_hash": ""
+  },
+  "src/lib/google.ts": {
+    "mtime": 1796633470.1017115,
+    "seen": 1796633515.526797,
+    "ast_hash": "82bf452112b458a3d49e18cf4ab4a6ae",
     "semantic_hash": ""
   },
   "package-lock.json": {

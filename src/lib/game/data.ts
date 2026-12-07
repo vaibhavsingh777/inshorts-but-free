@@ -2,7 +2,7 @@ import "server-only";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { getSupabasePublic } from "@/lib/supabase/public";
 import { UUID_RE } from "./day";
-import type { Account, Challenge, Clue, MyPlay, Streak } from "./types";
+import type { Account, Challenge, Clue, MyPlay, Stats, Streak } from "./types";
 
 type Server = Awaited<ReturnType<typeof getSupabaseServer>>;
 
@@ -34,6 +34,14 @@ export async function getPlayerState(supabase: Server, date: string) {
     nickname: name,
     account,
   };
+}
+
+/** Dashboard numbers, or null for new visitors (or if my_stats() isn't installed yet). */
+export async function getStats(supabase: Server) {
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!auth?.claims) return null;
+  const { data, error } = await supabase.rpc("my_stats");
+  return error ? null : ((data ?? null) as Stats | null);
 }
 
 /** A friend's play from a challenge link. Pass the server client to get is_mine. */

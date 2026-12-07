@@ -2,6 +2,11 @@
   "3": "[playId]/page.tsx",
   "5": "MusicToggle",
   "6": "react",
-  "7": "layout.tsx",
-  "18": "AccountButton.tsx"
+  "7": "[playId]/opengraph-image.tsx",
+  "8": "WorldMap.tsx",
+  "18": "AccountButton.tsx",
+  "19": "dependencies",
+  "20": "scripts",
+  "21": "eslint.config.mjs",
+  "22": "@supabase/ssr"
 }

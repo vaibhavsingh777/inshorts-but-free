@@ -160,7 +160,8 @@ either; switch your Mac's DNS to DNS-over-HTTPS (e.g. Cloudflare 1.1.1.1 app) or
 | Path | What |
 |---|---|
 | `src/config/site.ts` | Game name, tagline and launch date; brief name and tagline |
-| `src/app/page.tsx` | Today's game (loads clues only, never answers) |
+| `src/app/page.tsx` | Player dashboard (home): today's status, stats, last 7 days, rank; new visitors see how it works |
+| `src/app/play/page.tsx` | Today's game (loads clues only, never answers) |
 | `src/app/c/[playId]/` | Challenge links + their WhatsApp/LinkedIn preview image |
 | `src/components/game/Game.tsx` | Game flow: clue → pin → reveal → next → results |
 | `src/components/game/WorldMap.tsx` | MapLibre globe: tap/drag your pin, suspense pulse, animated line + answer drop |
@@ -182,4 +183,4 @@ either; switch your Mac's DNS to DNS-over-HTTPS (e.g. Cloudflare 1.1.1.1 app) or
 The `rounds` table has no read access. The browser only ever calls these functions:
 `get_puzzle` (clues), `start_play`, `take_hint`, `submit_guess` (scores the guess and only then
 returns the answer), `get_my_play` (resume after reload), `get_challenge` (a friend's scores,
-no locations), `my_streak`, `set_nickname`, `log_event`. Each player gets one attempt per puzzle and one guess per round.
+no locations), `my_streak`, `my_stats` (dashboard), `set_nickname`, `log_event`. Each player gets one attempt per puzzle and one guess per round.

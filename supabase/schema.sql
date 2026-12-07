@@ -510,6 +510,39 @@ as $$
   )
 $$;
 
+-- Dashboard: your totals, last 7 puzzles, and where you rank today.
+create or replace function public.my_stats()
+returns jsonb
+language sql stable
+security definer
+set search_path = ''
+as $$
+  with mine as (
+    select play_date, total_score, completed
+    from public.plays
+    where user_id = auth.uid()
+  ),
+  today as (
+    select total_score from mine where play_date = public.ist_today() and completed
+  )
+  select jsonb_build_object(
+    'played',     (select count(*) from mine where completed),
+    'best_score', coalesce((select max(total_score) from mine where completed), 0),
+    'avg_score',  coalesce((select round(avg(total_score))::int from mine where completed), 0),
+    'recent', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'play_date', r.play_date, 'total_score', r.total_score, 'completed', r.completed)
+        order by r.play_date desc)
+      from (select * from mine order by play_date desc limit 7) r), '[]'::jsonb),
+    'today_players', (select count(*) from public.plays
+                      where play_date = public.ist_today() and completed),
+    'today_rank', (select 1 + count(*) from public.plays p, today t
+                   where p.play_date = public.ist_today() and p.completed
+                     and p.total_score > t.total_score
+                   having (select count(*) from today) > 0)
+  )
+$$;
+
 create or replace function public.get_nickname()
 returns text
 language sql stable
@@ -561,6 +594,7 @@ revoke all on function public.take_hint(uuid, uuid, int) from public, anon;
 revoke all on function public.submit_guess(uuid, uuid, double precision, double precision) from public, anon;
 revoke all on function public.get_my_play(date) from public, anon;
 revoke all on function public.my_streak() from public, anon;
+revoke all on function public.my_stats() from public, anon;
 revoke all on function public.get_nickname() from public, anon;
 revoke all on function public.set_nickname(text) from public, anon;
 revoke all on function public.log_event(text, uuid) from public, anon;
@@ -572,6 +606,7 @@ grant execute on function public.take_hint(uuid, uuid, int) to authenticated;
 grant execute on function public.submit_guess(uuid, uuid, double precision, double precision) to authenticated;
 grant execute on function public.get_my_play(date)    to authenticated;
 grant execute on function public.my_streak()          to authenticated;
+grant execute on function public.my_stats()           to authenticated;
 grant execute on function public.get_nickname()       to authenticated;
 grant execute on function public.set_nickname(text)   to authenticated;
 grant execute on function public.log_event(text, uuid) to authenticated;
