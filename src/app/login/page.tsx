@@ -1,4 +1,5 @@
-import { site } from "@/config/site";
+import Link from "next/link";
+import { game, site } from "@/config/site";
 import { GoogleButton } from "./GoogleButton";
 
 export default function LoginPage() {
@@ -25,6 +26,10 @@ export default function LoginPage() {
           <br />
           No emails, no spam, never shared.
         </p>
+
+        <Link href="/" className="mt-10 inline-block text-sm underline underline-offset-4">
+          Or play today&apos;s {game.name} puzzle, no sign-in needed →
+        </Link>
       </div>
     </main>
   );

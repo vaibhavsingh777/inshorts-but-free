@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import { site } from "@/config/site";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { game } from "@/config/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -8,17 +8,21 @@ const newsreader = Newsreader({
   subsets: ["latin"],
 });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
-  description: site.description,
+  title: `${game.name} — ${game.tagline}`,
+  description: game.description,
   openGraph: {
-    title: site.name,
-    description: site.tagline,
+    title: `${game.name} — ${game.tagline}`,
+    description: game.description,
     type: "website",
   },
 };
@@ -37,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
+      className={`${newsreader.variable} ${inter.variable} ${jetbrains.variable} ${bricolage.variable} antialiased`}
     >
       <body className="bg-paper font-sans text-ink">{children}</body>
     </html>

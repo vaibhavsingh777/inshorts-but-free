@@ -1,8 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Runs before every page: refreshes the Supabase session cookie and
-// sends signed-out visitors to /login (login-first pilot).
+// Runs before every page: refreshes the Supabase session cookie.
+// The game is open to everyone (players get an anonymous session on their
+// first guess). Only the reading brief at /brief needs a Google account.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const cacheHeaders: Record<string, string> = {};
@@ -33,9 +34,8 @@ export async function proxy(request: NextRequest) {
   );
 
   const { data } = await supabase.auth.getClaims();
-  const signedIn = Boolean(data?.claims);
+  const signedIn = Boolean(data?.claims) && !data?.claims.is_anonymous;
   const path = request.nextUrl.pathname;
-  const isAuthRoute = path === "/login" || path.startsWith("/auth/");
 
   const redirectTo = (pathname: string) => {
     const url = request.nextUrl.clone();
@@ -48,15 +48,15 @@ export async function proxy(request: NextRequest) {
     return redirect;
   };
 
-  if (!signedIn && !isAuthRoute) return redirectTo("/login");
-  if (signedIn && path === "/login") return redirectTo("/");
+  if (!signedIn && path.startsWith("/brief")) return redirectTo("/login");
+  if (signedIn && path === "/login") return redirectTo("/brief");
 
   return response;
 }
 
 export const config = {
   matcher: [
-    // Everything except static files and metadata images.
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml)$).*)",
+    // Everything except static files, map data and metadata images.
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|maps/|.*opengraph-image|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml|json)$).*)",
   ],
 };

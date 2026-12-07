@@ -1,84 +1,61 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { site } from "@/config/site";
+import { io } from "next/cache";
+import { game } from "@/config/site";
 import { getSupabaseServer } from "@/lib/supabase/server";
-import { Feed, type Story } from "@/components/Feed";
+import { getClues, getPlayerState } from "@/lib/game/data";
+import { istToday, puzzleNumber } from "@/lib/game/day";
+import { Game } from "@/components/game/Game";
+import { Message, Splash } from "@/components/Screens";
 
 export default function Home() {
   return (
-    <Suspense fallback={<Splash />}>
-      <Brief />
+    <Suspense fallback={<Splash label={game.name} game />}>
+      <TodaysGame />
     </Suspense>
   );
 }
 
-async function Brief() {
+async function TodaysGame() {
   const supabase = await getSupabaseServer();
+  await io(); // "today" must be read per request, never baked in at build time
+  const date = istToday();
 
-  const { data: auth } = await supabase.auth.getClaims();
-  if (!auth?.claims) redirect("/login");
-
-  // RLS only returns stories dated today (IST) or earlier.
-  // Fetch the newest ones and keep only the latest day's brief.
-  const { data, error } = await supabase
-    .from("stories")
-    .select("id, brief_date, position, headline, body, source_name, source_url")
-    .order("brief_date", { ascending: false })
-    .order("position", { ascending: true })
-    .limit(60);
-
-  if (error) {
-    return <Message title="Couldn't load today's brief." body="Please refresh in a moment." />;
-  }
-
-  const latestDate = data?.[0]?.brief_date as string | undefined;
-  if (!latestDate) {
+  let clues;
+  try {
+    clues = await getClues(supabase, date);
+  } catch {
     return (
       <Message
-        title="Today's brief is being written."
-        body="Check back after 8 AM IST."
+        game
+        eyebrow={game.name}
+        title="Couldn't load today's puzzle."
+        body="Please refresh in a moment."
+      />
+    );
+  }
+  if (clues.length === 0) {
+    return (
+      <Message
+        game
+        eyebrow={game.name}
+        title="Today's puzzle is almost ready."
+        body="Check back in a little while."
       />
     );
   }
 
-  const stories = (data as Story[]).filter((s) => s.brief_date === latestDate);
-  const meta = auth.claims.user_metadata as { full_name?: string } | undefined;
-  const firstName = meta?.full_name?.split(" ")[0] ?? "";
-
+  const state = await getPlayerState(supabase, date);
   return (
-    <Feed
-      stories={stories}
-      dateLabel={formatDate(latestDate)}
-      firstName={firstName}
+    <Game
+      date={date}
+      number={puzzleNumber(date)}
+      isToday
+      clues={clues}
+      initialPlay={state.play}
+      initialStreak={state.streak}
+      initialNickname={state.nickname}
+      account={state.account}
+      challenge={null}
     />
-  );
-}
-
-function formatDate(isoDate: string) {
-  return new Intl.DateTimeFormat("en-IN", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
-}
-
-function Splash() {
-  return (
-    <main className="flex h-dvh items-center justify-center">
-      <p className="animate-pulse font-serif text-3xl text-muted">{site.name}</p>
-    </main>
-  );
-}
-
-function Message({ title, body }: { title: string; body: string }) {
-  return (
-    <main className="flex h-dvh flex-col items-center justify-center px-6 text-center">
-      <p className="font-mono text-xs uppercase tracking-widest text-muted">
-        {site.name}
-      </p>
-      <h1 className="mt-4 font-serif text-3xl">{title}</h1>
-      <p className="mt-2 text-muted">{body}</p>
-    </main>
   );
 }
