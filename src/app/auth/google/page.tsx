@@ -20,9 +20,7 @@ async function finish(): Promise<string> {
   const hash = new URLSearchParams(window.location.hash.slice(1));
   const pending = takePending(hash.get("state"));
   const next = safePath(pending?.next, "/");
-  const brief = next.startsWith("/brief");
-  const fail = (login: "failed" | "exists") =>
-    brief ? "/login?error=auth" : `${next}${next.includes("?") ? "&" : "?"}login=${login}`;
+  const fail = (login: "failed" | "exists") => `${next}${next.includes("?") ? "&" : "?"}login=${login}`;
 
   const token = hash.get("id_token");
   if (!pending || !token) return fail("failed");

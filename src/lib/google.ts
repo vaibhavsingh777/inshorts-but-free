@@ -3,7 +3,7 @@
 // ask Google for an ID token directly (OpenID Connect implicit flow), land on
 // /auth/google on our own domain, and hand the token to Supabase via /sb.
 
-export type GoogleMode = "link" | "switch" | "signin";
+export type GoogleMode = "link" | "switch";
 
 const KEY = "google-sign-in";
 

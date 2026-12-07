@@ -1,12 +1,10 @@
 # newspin (working name)
 
-**The home page is a daily news-map game.** Read 5 of today's news stories with the
+**A daily news-map game.** Visitors land on a dashboard (today's status, their stats), then play: read 5 of today's news stories with the
 place names hidden, drop a pin where each one happened, and score up to 1,000 points
 per round by how close you got. After each guess, the real news card is shown. You can
 play without signing up. Finish to get a streak, a share text that doesn't give away the answers, and a
 challenge link that pits your friends against your score on the same puzzle.
-
-The original reading pilot (sign in with Google, swipe ~15 stories) lives on at **`/brief`**.
 
 Each round has a **2-minute timer** (no pin when time runs out = 0 points). Locking in is followed by a
 short suspense beat, then the map flies to both points, draws the line and drops the answer pin, with
@@ -21,7 +19,7 @@ free [OpenFreeMap](https://openfreemap.org) tiles (no API key) · Vercel. Costs 
 ## Game setup (on top of the setup below)
 
 1. **SQL Editor → New query**: paste the whole [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
-   It's safe to re-run: the brief tables stay as they are, and the game tables and functions are added.
+   It's safe to re-run: existing data stays, and new functions are added or updated.
 2. Optional: run [`supabase/seed.sql`](supabase/seed.sql) for 5 sample rounds dated today (famous places, not news).
    Delete them before launch: `delete from public.rounds where source_name = 'Sample round';`
 3. **Authentication → Sign In / Providers → Allow anonymous sign-ins: ON.** Players get a
@@ -49,12 +47,18 @@ in the SQL Editor, or use **Table Editor → rounds → Insert row** 5 times (or
 | `country` | India | full name ("United States", not "US") |
 | `continent` | Asia | Africa, Asia, Europe, North America, South America, Oceania, Antarctica |
 | `lat`, `lng` | 9.9312, 76.2673 | right-click the spot in Google Maps and click the numbers to copy them |
-| `headline`, `body` | the news card shown after guessing | ~80 words, same Gemini prompt as the brief |
+| `headline`, `body` | the news card shown after guessing | ~80 words; see the prompt below |
 | `source_name`, `source_url` | The Hindu, https://… | |
 
 The database refuses a row if the snippet or clue names the place or country (whole words), if the
 coordinates are out of range, or if that day already has that position. Demonyms ("Kenyan police")
 slip past the check, so watch for them yourself.
+
+**Writing the news card:** summarize each article in the Gemini app with:
+
+> Summarize this news article in 80–100 words for an Indian reader. Neutral, factual tone, no opinions,
+> no clickbait, no emojis. Lead with what happened, then why it matters. Also give a headline under
+> 12 words, sentence case. [paste article text or link]
 
 **Editorial rules:** skip stories about deaths, attacks and disasters with casualties ("guess where 200
 people died" is not a game). Mix India, world, business, tech and science. Double-check every pin, because a
@@ -75,12 +79,12 @@ which rounds were too hard (G5), and today's top scores (G6).
 ### 1. Supabase project
 1. Create a free project at [supabase.com](https://supabase.com). Pick the **Mumbai (ap-south-1)** region.
 2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
-3. Optional: run [`supabase/seed.sql`](supabase/seed.sql) for a 4-card "how this works" brief.
+3. Optional: run [`supabase/seed.sql`](supabase/seed.sql) for 5 sample rounds (see "Game setup" above).
 4. **Project Settings → API keys**: copy the **Project URL** and the **publishable** (or `anon`) key.
 
 ### 2. Google login
 1. [Google Cloud Console](https://console.cloud.google.com) → create a project.
-2. **APIs & Services → OAuth consent screen**: External, app name `brief`, your email as support contact. Scopes: just the defaults (email, profile, openid). **Publish the app** (switch from "Testing" to "In production"; basic scopes need no Google review), otherwise only test users can sign in.
+2. **APIs & Services → OAuth consent screen**: External, app name `newspin`, your email as support contact. Scopes: just the defaults (email, profile, openid). **Publish the app** (switch from "Testing" to "In production"; basic scopes need no Google review), otherwise only test users can sign in.
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID** → Web application.
    - **Authorized redirect URI:** `https://<your-project-ref>.supabase.co/auth/v1/callback`
      (Supabase shows this exact URL on the Google provider page.)
@@ -91,7 +95,7 @@ which rounds were too hard (G5), and today's top scores (G6).
 
 ### 3. Run locally
 ```bash
-cp .env.example .env.local   # fill in the two Supabase values
+cp .env.example .env.local   # fill in the Supabase values and the Google client ID
 npm install
 npm run dev                  # http://localhost:3000
 ```
@@ -99,50 +103,11 @@ Supabase → **Authentication → URL Configuration**: add `http://localhost:300
 
 ### 4. Deploy to Vercel
 1. Push this repo to GitHub, then **vercel.com → Add New → Project → import it**.
-2. Add the same two environment variables → **Deploy**.
+2. Add the same three environment variables (type **Config**: they're all meant to be public) → **Deploy**.
 3. Back in Supabase → **Authentication → URL Configuration**:
    - **Site URL:** `https://<your-app>.vercel.app`
    - **Redirect URLs:** add `https://<your-app>.vercel.app/**`
-4. Open the live URL on your phone, sign in, and you're ready to post on LinkedIn.
-
----
-
-## Brief: every morning (~15 min)
-
-1. Pick 10–15 stories from public news sites.
-2. Summarize each one in the Gemini app with this prompt:
-
-   > Summarize this news article in 80–100 words for an Indian reader. Neutral,
-   > factual tone, no opinions, no clickbait, no emojis. Lead with what happened,
-   > then why it matters. Also give a headline under 12 words, sentence case.
-   > [paste article text or link]
-
-3. Supabase → **Table Editor → stories → Insert row** for each one:
-
-   | column | example |
-   |---|---|
-   | `brief_date` | defaults to today (IST). Set tomorrow's date to prepare the night before. |
-   | `position` | 1, 2, 3… (order in the brief) |
-   | `headline` | RBI holds repo rate at 5.5% |
-   | `body` | the 80–100 word summary |
-   | `source_name` | The Hindu |
-   | `source_url` | link to the public article |
-
-   Tip: for speed, fill a Google Sheet with those columns and use **Insert → Import data from CSV**.
-
-The app always shows the latest day that has stories, so if you skip a morning,
-readers see yesterday's brief.
-Stories dated in the future stay hidden until that day starts (midnight IST).
-
----
-
-## Is the brief working?
-
-[`supabase/queries.sql`](supabase/queries.sql) has ready-made queries for the SQL Editor:
-signups per day, daily readers and completion rate, **recurring readers (2+ days in the last week)**,
-next-day and 7-day retention by signup day, all feedback with names, and your most loyal readers.
-
-Every Google sign-up also appears under **Authentication → Users**.
+4. Open the live URL on your phone, play a round, tap "Save progress", and you're ready to post on LinkedIn.
 
 ---
 
@@ -159,7 +124,7 @@ either; switch your Mac's DNS to DNS-over-HTTPS (e.g. Cloudflare 1.1.1.1 app) or
 
 | Path | What |
 |---|---|
-| `src/config/site.ts` | Game name, tagline and launch date; brief name and tagline |
+| `src/config/site.ts` | Game name, tagline and launch date |
 | `src/app/page.tsx` | Player dashboard (home): today's status, stats, last 7 days, rank; new visitors see how it works |
 | `src/app/play/page.tsx` | Today's game (loads clues only, never answers) |
 | `src/app/c/[playId]/` | Challenge links + their WhatsApp/LinkedIn preview image |
@@ -172,11 +137,11 @@ either; switch your Mac's DNS to DNS-over-HTTPS (e.g. Cloudflare 1.1.1.1 app) or
 | `supabase/puzzles/` | One SQL file per day's puzzle |
 | `src/components/game/ResultScreen.tsx` | Score, streak, share/challenge, friend comparison, countdown |
 | `src/lib/game/` | Server data loaders, IST dates and puzzle number, share text, OG image layout |
-| `src/app/brief/` + `src/components/Feed.tsx` | The reading brief (Google sign-in) |
-| `src/app/login/`, `src/app/auth/` | Google sign-in for the brief |
-| `src/proxy.ts` | Refreshes sessions; only `/brief` requires Google sign-in |
+| `src/lib/google.ts`, `src/app/auth/google/` | "Save progress": Google ID-token sign-in (works where `supabase.co` is blocked) |
+| `src/app/auth/signout/` | Sign out |
+| `src/proxy.ts` | Refreshes the session cookie on every request |
 | `supabase/schema.sql` | All tables + the game functions (scoring happens in the database) |
-| `supabase/queries.sql` | Brief and game metrics |
+| `supabase/queries.sql` | Sign-ups, tester feedback and game metrics |
 
 ## How the game keeps answers secret
 

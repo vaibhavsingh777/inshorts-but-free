@@ -60,10 +60,10 @@
     "semantic_hash": "2faa7bcc375b7501411c4da8fd9a57c6"
   },
   "src/app/page.tsx": {
-    "mtime": 1796626994.879455,
-    "seen": 1796628513.1131961,
-    "ast_hash": "24d911ea0914820e4df692e17384e591",
-    "semantic_hash": "24d911ea0914820e4df692e17384e591"
+    "mtime": 1796634661.8542607,
+    "seen": 1796634691.570218,
+    "ast_hash": "577dcfcc79df4d985982f3e781ee6122",
+    "semantic_hash": ""
   },
   "src/components/CaughtUp.tsx": {
     "mtime": 1796585361.8959289,
@@ -108,10 +108,10 @@
     "semantic_hash": "b17e4d315c0efd787a390582d8d7d757"
   },
   "supabase/schema.sql": {
-    "mtime": 1796626620.1199324,
-    "seen": 1796628513.1132102,
-    "ast_hash": "bb848534b2a547e2816af436028dd8cb",
-    "semantic_hash": "bb848534b2a547e2816af436028dd8cb"
+    "mtime": 1796634628.819538,
+    "seen": 1796634691.5702348,
+    "ast_hash": "4851dcd1184c849f377f079c4f3feaa1",
+    "semantic_hash": ""
   },
   "supabase/seed.sql": {
     "mtime": 1796625345.0518608,
@@ -132,9 +132,9 @@
     "semantic_hash": "b15502b997854a064f78cbd39ee85953"
   },
   "README.md": {
-    "mtime": 1796633515.1066298,
-    "seen": 1796633515.5268018,
-    "ast_hash": "9d8111354e610568d7fdb9364af05234",
+    "mtime": 1796634691.105308,
+    "seen": 1796634691.570236,
+    "ast_hash": "f001c73cf8271413d8a1b790e59ed2e3",
     "semantic_hash": ""
   },
   "src/app/brief/page.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": "ce51bd4d21772dff79756d23cd669ba9"
   },
   "src/components/game/ResultScreen.tsx": {
-    "mtime": 1796628626.9649117,
-    "seen": 1796628632.0373068,
-    "ast_hash": "32f9618d6526609ee096274c33461973",
+    "mtime": 1796634628.8201437,
+    "seen": 1796634691.570226,
+    "ast_hash": "8a83247c6894cd0a9f1868100dbe3b60",
     "semantic_hash": ""
   },
   "src/components/game/RevealCard.tsx": {
@@ -222,10 +222,10 @@
     "semantic_hash": "7b7ec5e761ad07930b5e3c7d85b42a6d"
   },
   "src/lib/game/data.ts": {
-    "mtime": 1796626994.8793662,
-    "seen": 1796628513.113204,
-    "ast_hash": "155fa32656c8bff32740ec131cfde481",
-    "semantic_hash": "155fa32656c8bff32740ec131cfde481"
+    "mtime": 1796634628.8198185,
+    "seen": 1796634691.570229,
+    "ast_hash": "c054dba426972c72a7d22409bf24603f",
+    "semantic_hash": ""
   },
   "src/lib/game/day.ts": {
     "mtime": 1796625412.7626147,
@@ -246,10 +246,10 @@
     "semantic_hash": "b90108cb2870ba24a5261162171c82c6"
   },
   "src/lib/game/types.ts": {
-    "mtime": 1796626666.1339314,
-    "seen": 1796628513.113206,
-    "ast_hash": "c75cae501d6c800177bf1470d766a34a",
-    "semantic_hash": "c75cae501d6c800177bf1470d766a34a"
+    "mtime": 1796634628.819739,
+    "seen": 1796634691.570231,
+    "ast_hash": "d34d37e07b94b1dd522e34694c9e76c6",
+    "semantic_hash": ""
   },
   "src/lib/supabase/public.ts": {
     "mtime": 1796625421.6956143,
@@ -315,6 +315,18 @@
     "mtime": 1796633470.1017115,
     "seen": 1796633515.526797,
     "ast_hash": "82bf452112b458a3d49e18cf4ab4a6ae",
+    "semantic_hash": ""
+  },
+  "src/app/play/page.tsx": {
+    "mtime": 1796634609.8654003,
+    "seen": 1796634691.570219,
+    "ast_hash": "33362f498bc8a0a3db06b497e9e46b1f",
+    "semantic_hash": ""
+  },
+  "src/components/game/Countdown.tsx": {
+    "mtime": 1796634628.8202674,
+    "seen": 1796634691.570223,
+    "ast_hash": "b87bf496907856e0b63830ea260695fc",
     "semantic_hash": ""
   },
   "package-lock.json": {

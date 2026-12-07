@@ -111,12 +111,7 @@ async function DashboardContent() {
 
         {isNew ? <HowItWorks /> : stats && <YourStats stats={stats} streak={state.streak} date={date} max={max} />}
 
-        <p className="mt-10 text-center text-xs text-g-muted">
-          New puzzle every day at midnight IST.{" "}
-          <Link href="/brief" className="underline underline-offset-4">
-            Prefer just reading? Try the brief.
-          </Link>
-        </p>
+        <p className="mt-10 text-center text-xs text-g-muted">New puzzle every day at midnight IST.</p>
       </div>
     </main>
   );

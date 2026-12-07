@@ -1,14 +1,5 @@
-// Everything brand-related lives here. Renaming the product = editing this file.
-export const site = {
-  name: "brief",
-  tagline: "The day's news. No ads. Then you're done.",
-  description:
-    "A short, finite, ad-free brief of the day's Indian and world news. Around 100 words per story. Takes about 6 minutes.",
-  // Optional: paste your WhatsApp Channel link to show a "Follow on WhatsApp" link.
-  whatsappChannelUrl: "",
-} as const;
-
-// The daily news-map game (the home page).
+// Everything brand-related lives here. Renaming the game = editing this file.
+// The daily news-map game.
 export const game = {
   // Placeholder name: pick the real one (and check it isn't taken) before launch.
   name: "newspin",

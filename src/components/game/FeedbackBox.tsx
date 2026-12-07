@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 
-// Same public.feedback table as the brief. Players reach the result screen
+// Writes to public.feedback. Players reach the result screen
 // already signed in (anonymously or with Google), so the insert policy passes.
 export function FeedbackBox() {
   const [message, setMessage] = useState("");

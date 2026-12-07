@@ -2,11 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Runs before every page: refreshes the Supabase session cookie.
-// The game is open to everyone (players get an anonymous session on their
-// first guess). Only the reading brief at /brief needs a Google account.
+// Everything is open to everyone: players get an anonymous session on
+// their first guess, and can attach Google later to save progress.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const cacheHeaders: Record<string, string> = {};
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -24,7 +23,6 @@ export async function proxy(request: NextRequest) {
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options),
           );
-          Object.assign(cacheHeaders, headers);
           Object.entries(headers).forEach(([k, v]) =>
             response.headers.set(k, v),
           );
@@ -33,24 +31,8 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  const { data } = await supabase.auth.getClaims();
-  const signedIn = Boolean(data?.claims) && !data?.claims.is_anonymous;
-  const path = request.nextUrl.pathname;
-
-  const redirectTo = (pathname: string) => {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname;
-    url.search = "";
-    const redirect = NextResponse.redirect(url);
-    // Keep any refreshed auth cookies on the redirect.
-    response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
-    Object.entries(cacheHeaders).forEach(([k, v]) => redirect.headers.set(k, v));
-    return redirect;
-  };
-
-  if (!signedIn && path.startsWith("/brief")) return redirectTo("/login");
-  if (signedIn && path === "/login") return redirectTo("/brief");
-
+  // Refreshes an expiring session; the result itself isn't needed here.
+  await supabase.auth.getClaims();
   return response;
 }
 

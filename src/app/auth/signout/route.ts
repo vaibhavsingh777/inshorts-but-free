@@ -5,6 +5,6 @@ export async function POST(request: NextRequest) {
   const supabase = await getSupabaseServer();
   await supabase.auth.signOut();
   const next = request.nextUrl.searchParams.get("next");
-  const to = next && next.startsWith("/") && !next.startsWith("//") ? next : "/login";
+  const to = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
   return NextResponse.redirect(new URL(to, request.url), { status: 303 });
 }
