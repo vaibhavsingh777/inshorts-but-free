@@ -447,17 +447,25 @@ security definer
 set search_path = ''
 as $$
   with mine as (
-    select play_date, total_score, completed
+    select id, play_date, total_score, completed
     from public.plays
     where user_id = auth.uid()
+  ),
+  my_guesses as (
+    select g.points, g.distance_km
+    from public.guesses g join mine m on m.id = g.play_id
   ),
   today as (
     select total_score from mine where play_date = public.ist_today() and completed
   )
   select jsonb_build_object(
-    'played',     (select count(*) from mine where completed),
-    'best_score', coalesce((select max(total_score) from mine where completed), 0),
-    'avg_score',  coalesce((select round(avg(total_score))::int from mine where completed), 0),
+    'played',         (select count(*) from mine where completed),
+    'best_score',     coalesce((select max(total_score) from mine where completed), 0),
+    'avg_score',      coalesce((select round(avg(total_score))::int from mine where completed), 0),
+    'total_points',   coalesce((select sum(total_score) from mine), 0),
+    'rounds_played',  (select count(*) from my_guesses),
+    'perfect_rounds', (select count(*) from my_guesses where points >= 1000),
+    'closest_km',     (select min(distance_km) from my_guesses),
     'recent', coalesce((
       select jsonb_agg(jsonb_build_object(
         'play_date', r.play_date, 'total_score', r.total_score, 'completed', r.completed)
@@ -470,6 +478,27 @@ as $$
                      and p.total_score > t.total_score
                    having (select count(*) from today) > 0)
   )
+$$;
+
+-- Today's top 10 finished players: display name and score only.
+create or replace function public.today_leaderboard()
+returns jsonb
+language sql stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'name',  coalesce(t.name, 'Anonymous explorer'),
+           'score', t.total_score,
+           'is_me', t.is_me) order by t.total_score desc, t.finished_at), '[]'::jsonb)
+  from (
+    select public.display_name(p.user_id) as name, p.total_score, p.finished_at,
+           coalesce(p.user_id = auth.uid(), false) as is_me
+    from public.plays p
+    where p.play_date = public.ist_today() and p.completed
+    order by p.total_score desc, p.finished_at
+    limit 10
+  ) t
 $$;
 
 create or replace function public.get_nickname()
@@ -524,6 +553,7 @@ revoke all on function public.submit_guess(uuid, uuid, double precision, double 
 revoke all on function public.get_my_play(date) from public, anon;
 revoke all on function public.my_streak() from public, anon;
 revoke all on function public.my_stats() from public, anon;
+revoke all on function public.today_leaderboard() from public;
 revoke all on function public.get_nickname() from public, anon;
 revoke all on function public.set_nickname(text) from public, anon;
 revoke all on function public.log_event(text, uuid) from public, anon;
@@ -536,6 +566,7 @@ grant execute on function public.submit_guess(uuid, uuid, double precision, doub
 grant execute on function public.get_my_play(date)    to authenticated;
 grant execute on function public.my_streak()          to authenticated;
 grant execute on function public.my_stats()           to authenticated;
+grant execute on function public.today_leaderboard() to anon, authenticated;
 grant execute on function public.get_nickname()       to authenticated;
 grant execute on function public.set_nickname(text)   to authenticated;
 grant execute on function public.log_event(text, uuid) to authenticated;

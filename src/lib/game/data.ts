@@ -2,7 +2,7 @@ import "server-only";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { getSupabasePublic } from "@/lib/supabase/public";
 import { UUID_RE } from "./day";
-import type { Account, Challenge, Clue, MyPlay, Stats, Streak } from "./types";
+import type { Account, Challenge, Clue, LeaderRow, MyPlay, Stats, Streak } from "./types";
 
 type Server = Awaited<ReturnType<typeof getSupabaseServer>>;
 
@@ -42,6 +42,12 @@ export async function getStats(supabase: Server) {
   if (!auth?.claims) return null;
   const { data, error } = await supabase.rpc("my_stats");
   return error ? null : ((data ?? null) as Stats | null);
+}
+
+/** Today's top 10, or [] (also if today_leaderboard() isn't installed yet). */
+export async function getLeaderboard(supabase: Server) {
+  const { data, error } = await supabase.rpc("today_leaderboard");
+  return error ? [] : ((data ?? []) as LeaderRow[]);
 }
 
 /** A friend's play from a challenge link. Pass the server client to get is_mine. */

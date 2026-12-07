@@ -69,6 +69,11 @@ export type Stats = {
   played: number;
   best_score: number;
   avg_score: number;
+  /** These four were added later: missing until schema.sql is re-run. */
+  total_points?: number;
+  rounds_played?: number;
+  perfect_rounds?: number;
+  closest_km?: number | null;
   recent: { play_date: string; total_score: number; completed: boolean }[];
   today_players: number;
   today_rank: number | null;
@@ -76,6 +81,9 @@ export type Stats = {
 
 /** The signed-in account, if any (anonymous players have no name). */
 export type Account = { anonymous: boolean; name: string | null } | null;
+
+/** today_leaderboard(): the day's top 10. */
+export type LeaderRow = { name: string; score: number; is_me: boolean };
 
 export const MAX_POINTS_PER_ROUND = 1000;
 export const ROUND_SECONDS = 120;
