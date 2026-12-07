@@ -12,6 +12,7 @@ import { ShareButtons } from "./ShareButtons";
 import { MusicToggle } from "./MusicToggle";
 import { AccountButton, signInWithGoogle } from "./AccountButton";
 import { Confetti } from "./Confetti";
+import { FeedbackBox } from "./FeedbackBox";
 
 export function ResultScreen({
   date,
@@ -121,6 +122,8 @@ export function ResultScreen({
             </li>
           ))}
         </ol>
+
+        {playId && <FeedbackBox />}
 
         <section className="mt-8 text-center text-sm text-g-muted">
           {isToday ? (
