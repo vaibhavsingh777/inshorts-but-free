@@ -18,10 +18,10 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796626574.6167245,
-    "seen": 1796628513.1131892,
-    "ast_hash": "846ef29a2a9375037c41a0a8e986e7d1",
-    "semantic_hash": "846ef29a2a9375037c41a0a8e986e7d1"
+    "mtime": 1796635344.3276174,
+    "seen": 1796635688.3971379,
+    "ast_hash": "e613ddaaf3acb7803b18882adb494739",
+    "semantic_hash": ""
   },
   "src/app/auth/signout/route.ts": {
     "mtime": 1796634945.3312225,
@@ -42,9 +42,9 @@
     "semantic_hash": "829320a3dd2aab655860409882f0f09d"
   },
   "src/app/page.tsx": {
-    "mtime": 1796634945.3316095,
-    "seen": 1796635013.88077,
-    "ast_hash": "2866805dac9a6af67586671d9fabe8c0",
+    "mtime": 1796635677.4014688,
+    "seen": 1796635688.397144,
+    "ast_hash": "8e7f48870fcf60d6a4f4779d7dd52677",
     "semantic_hash": ""
   },
   "src/config/site.ts": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "supabase/schema.sql": {
-    "mtime": 1796634972.8971753,
-    "seen": 1796635013.880785,
-    "ast_hash": "150d5dcecf6adbeae699064e9d51a04f",
+    "mtime": 1796635359.7960541,
+    "seen": 1796635688.397161,
+    "ast_hash": "3c94a02b0eda6296c2bb44f842dd9332",
     "semantic_hash": ""
   },
   "supabase/seed.sql": {
@@ -186,9 +186,9 @@
     "semantic_hash": "7b7ec5e761ad07930b5e3c7d85b42a6d"
   },
   "src/lib/game/data.ts": {
-    "mtime": 1796634628.8198185,
-    "seen": 1796634691.570229,
-    "ast_hash": "c054dba426972c72a7d22409bf24603f",
+    "mtime": 1796635359.796257,
+    "seen": 1796635688.397155,
+    "ast_hash": "caa5f7b5b9a2614ac4c14e682d157ded",
     "semantic_hash": ""
   },
   "src/lib/game/day.ts": {
@@ -210,9 +210,9 @@
     "semantic_hash": "b90108cb2870ba24a5261162171c82c6"
   },
   "src/lib/game/types.ts": {
-    "mtime": 1796634628.819739,
-    "seen": 1796634691.570231,
-    "ast_hash": "d34d37e07b94b1dd522e34694c9e76c6",
+    "mtime": 1796635359.7961948,
+    "seen": 1796635688.3971572,
+    "ast_hash": "4c16751f0fe14ca95c2f7bc1f62fffe6",
     "semantic_hash": ""
   },
   "src/lib/supabase/public.ts": {
@@ -293,10 +293,22 @@
     "ast_hash": "b87bf496907856e0b63830ea260695fc",
     "semantic_hash": ""
   },
+  "src/components/game/HeroGlobe.tsx": {
+    "mtime": 1796635404.899742,
+    "seen": 1796635688.39715,
+    "ast_hash": "19063180c665a70ccf49bfe3ae6fdb5f",
+    "semantic_hash": ""
+  },
+  "src/lib/game/levels.ts": {
+    "mtime": 1796635404.8977804,
+    "seen": 1796635688.397156,
+    "ast_hash": "5ce902771833ac070629fe29b7d609cf",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796626574.6475244,
-    "seen": 1796628632.037319,
-    "ast_hash": "d2c08b639a4e3e7c57745704f0867f44",
+    "mtime": 1796635344.3562882,
+    "seen": 1796635688.397164,
+    "ast_hash": "3d5159cc343848e1b64b06bc33aea2cd",
     "semantic_hash": ""
   }
 }

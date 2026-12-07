@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { game } from "@/config/site";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { formatScore } from "@/lib/game/share";
@@ -44,13 +44,35 @@ type Stage = "guess" | "suspense" | "drawing" | "shown";
 const SUSPENSE_MS = 1600;
 const noSubscribe = () => () => {};
 
-/** The round's 2-minute deadline, saved so a reload doesn't reset the clock. */
+// A deadline that ran out longer ago than this belongs to an abandoned visit
+// (closed tab, failed connection), not to a reload mid-round: start afresh.
+const STALE_MS = 10 * 60 * 1000;
+
+/**
+ * The round's 2-minute deadline, saved so a reload doesn't reset the clock.
+ * Only the browser keeps time (the server doesn't enforce it), so this just
+ * has to be fair: reloading right after time is up still counts as time up,
+ * but coming back later gets a fresh 2 minutes instead of a stuck 0:00.
+ */
 function roundDeadline(key: string) {
+  const now = Date.now();
   const saved = Number(localStorage.getItem(key));
-  if (saved > 0) return saved;
-  const value = Date.now() + ROUND_SECONDS * 1000;
+  if (saved > 0 && saved > now - STALE_MS) return saved;
+  const value = now + ROUND_SECONDS * 1000;
   localStorage.setItem(key, String(value));
   return value;
+}
+
+/** Forget deadlines saved on other days (keys end in :<date>:<round id>). */
+function purgeOldDeadlines(prefix: string, date: string) {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(prefix) && !k.startsWith(`${prefix}${date}:`)) localStorage.removeItem(k);
+    }
+  } catch {
+    /* storage unavailable: nothing to clean */
+  }
 }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -82,6 +104,11 @@ export function Game(props: GameProps) {
 
   // 2 minutes per round (not shown during server rendering).
   const deadlineKey = clue ? `${game.name}:deadline:${date}:${clue.id}` : null;
+  useEffect(() => purgeOldDeadlines(`${game.name}:deadline:`, date), [date]);
+  // Which round's clock has run out (so "continue" works even if the
+  // automatic time-up submit failed).
+  const [expiredKey, setExpiredKey] = useState<string | null>(null);
+  const timeUp = deadlineKey !== null && expiredKey === deadlineKey;
   const deadline = useSyncExternalStore(
     noSubscribe,
     () => (deadlineKey ? roundDeadline(deadlineKey) : null),
@@ -140,7 +167,10 @@ export function Game(props: GameProps) {
     [clue, stage, busy, pin, ensurePlay],
   );
 
-  const onTimeUp = useCallback(() => lockIn(true), [lockIn]);
+  const onTimeUp = useCallback(() => {
+    setExpiredKey(deadlineKey);
+    lockIn(true);
+  }, [lockIn, deadlineKey]);
 
   async function takeHint() {
     if (!clue || busy || stage !== "guess") return;
@@ -273,11 +303,11 @@ export function Game(props: GameProps) {
           <div className="flex gap-2">
             <HintButton hint={hints[clue.id]} disabled={busy} onTake={takeHint} />
             <button
-              onClick={() => lockIn()}
-              disabled={!pin || busy}
+              onClick={() => lockIn(timeUp)}
+              disabled={(!pin && !timeUp) || busy}
               className="flex-1 rounded-full bg-linear-to-r from-g-violet to-g-pink py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_#ec4899] transition active:scale-[0.98] disabled:from-g-raise disabled:to-g-raise disabled:text-g-muted disabled:shadow-none"
             >
-              {pin ? "Lock in guess 📍" : "Drop a pin first"}
+              {pin ? "Lock in guess 📍" : timeUp ? "Time's up · continue →" : "Drop a pin first"}
             </button>
           </div>
         ) : (
