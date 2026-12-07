@@ -56,7 +56,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except static files, map data and metadata images.
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|maps/|.*opengraph-image|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml|json)$).*)",
+    // Everything except the Supabase pass-through, static files, map data and metadata images.
+    "/((?!sb/|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|maps/|.*opengraph-image|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml|json)$).*)",
   ],
 };

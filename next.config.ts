@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Some Indian ISPs block *.supabase.co, so the browser talks to Supabase
+  // through this app's own domain (/sb/...) instead. See src/lib/supabase/client.ts.
+  async rewrites() {
+    return [
+      {
+        source: "/sb/:path*",
+        destination: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/:path*`,
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -84,7 +84,9 @@ which rounds were too hard (G5), and today's top scores (G6).
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID** → Web application.
    - **Authorized redirect URI:** `https://<your-project-ref>.supabase.co/auth/v1/callback`
      (Supabase shows this exact URL on the Google provider page.)
-4. Copy the **Client ID** and **Client secret**.
+   - **Also add** `https://<your-app>.vercel.app/auth/google` and `http://localhost:3000/auth/google`.
+     The app gets Google's ID token on its own domain (see "Why /sb" below).
+4. Copy the **Client ID** and **Client secret**. The Client ID also goes in `NEXT_PUBLIC_GOOGLE_CLIENT_ID`.
 5. Supabase → **Authentication → Sign In / Providers → Google**: enable, paste both, save.
 
 ### 3. Run locally
@@ -143,6 +145,15 @@ next-day and 7-day retention by signup day, all feedback with names, and your mo
 Every Google sign-up also appears under **Authentication → Users**.
 
 ---
+
+## Why /sb (ISP blocking)
+
+Several Indian ISPs (ACT/Beam, Jio, Airtel) block `*.supabase.co`. So the browser never calls Supabase
+directly: it calls `/sb/...` on our own domain, and `next.config.ts` forwards that to Supabase from
+Vercel's servers. Google sign-in also skips Supabase's OAuth redirect (it returns to `supabase.co`):
+`src/lib/google.ts` gets an ID token straight from Google, lands on `/auth/google`, and passes it to
+Supabase through `/sb`. If your own connection blocks Supabase, local `npm run dev` can't reach it
+either; switch your Mac's DNS to DNS-over-HTTPS (e.g. Cloudflare 1.1.1.1 app) or use a hotspot.
 
 ## Where things live
 

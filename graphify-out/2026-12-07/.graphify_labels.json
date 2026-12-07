@@ -1,1 +1,17 @@
-{"0": "Supabase Schema & RPCs", "1": "Game Flow Components", "2": "Product Docs & Workflow", "3": "Challenge Pages & OG Images", "4": "Package & Lint Config", "5": "Account & Result UI", "6": "Brief & Login Pages", "7": "Auth Routes & Layout", "8": "Map & Runtime Deps", "9": "TypeScript Config", "10": "Graphify Agent Rules", "11": "MapLibre Worker Script", "12": "get_my_play (doc)", "13": "set_nickname (doc)", "14": "take_hint (doc)", "15": "Daily Puzzle SQL", "16": "Ops Queries SQL", "17": "Seed SQL"}
+{
+  "0": "Supabase Schema & RPCs",
+  "1": "Game Flow Components",
+  "2": "Product Docs & Workflow",
+  "4": "Package & Lint Config",
+  "6": "Brief & Login Pages",
+  "8": "Map & Runtime Deps",
+  "9": "TypeScript Config",
+  "10": "Graphify Agent Rules",
+  "11": "MapLibre Worker Script",
+  "12": "get_my_play (doc)",
+  "13": "set_nickname (doc)",
+  "14": "take_hint (doc)",
+  "15": "Daily Puzzle SQL",
+  "16": "Ops Queries SQL",
+  "17": "Seed SQL"
+}

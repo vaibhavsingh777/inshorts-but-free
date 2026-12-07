@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { startGoogleSignIn } from "@/lib/google";
 import type { Account } from "@/lib/game/types";
 
 // "Save progress": attach Google to the anonymous player, keeping the same
@@ -9,24 +9,10 @@ import type { Account } from "@/lib/game/types";
 // already has its own progress, offer to switch to it instead.
 
 export async function signInWithGoogle(mode: "link" | "switch") {
-  const supabase = getSupabaseBrowser();
-  const next = window.location.pathname;
-  const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
-
-  if (mode === "link") {
-    const { data } = await supabase.auth.getSession();
-    if (data.session?.user.is_anonymous) {
-      const { error } = await supabase.auth.linkIdentity({
-        provider: "google",
-        options: { redirectTo },
-      });
-      if (!error) return; // on its way to Google
-    }
-  }
-  await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
+  await startGoogleSignIn(mode, window.location.pathname);
 }
 
-// The OAuth callback reports problems as ?login=exists|failed (or in the hash).
+// /auth/google reports problems as ?login=exists|failed (or in the hash).
 function loginProblem(): "exists" | "failed" | null {
   const url = new URL(window.location.href);
   const fromHash = new URLSearchParams(url.hash.slice(1)).get("error_code");

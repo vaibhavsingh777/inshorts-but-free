@@ -1,6 +1,7 @@
 {
   "3": "[playId]/page.tsx",
   "5": "MusicToggle",
+  "6": "react",
   "7": "layout.tsx",
-  "18": "[playId]/opengraph-image.tsx"
+  "18": "AccountButton.tsx"
 }

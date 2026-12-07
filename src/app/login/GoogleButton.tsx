@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { startGoogleSignIn } from "@/lib/google";
 
 export function GoogleButton() {
   const [loading, setLoading] = useState(false);
@@ -11,11 +11,9 @@ export function GoogleButton() {
   async function signIn() {
     setLoading(true);
     setError(false);
-    const { error } = await getSupabaseBrowser().auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-    if (error) {
+    try {
+      await startGoogleSignIn("signin", "/brief");
+    } catch {
       setLoading(false);
       setError(true);
     }
@@ -42,7 +40,7 @@ export function GoogleButton() {
   );
 }
 
-// Shown when /auth/callback sent the user back with ?error=…
+// Shown when /auth/google sent the user back with ?error=…
 function CallbackError() {
   return useSearchParams().has("error") ? <ErrorNote /> : null;
 }
